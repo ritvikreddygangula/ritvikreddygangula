@@ -18,12 +18,12 @@ THEMES = {
     "dark": dict(
         bg="#0d1117", panel="#161b22", border="#30363d", text="#e6edf3",
         muted="#8b949e", faint="#3d444d", accent="#ff9b54", accent2="#79c0ff",
-        ok="#7ee787", chip="#1c2128",
+        ok="#7ee787", chip="#1c2128", warn="#e3b341", bad="#ff7b72",
     ),
     "light": dict(
         bg="#ffffff", panel="#f6f8fa", border="#d0d7de", text="#1f2328",
         muted="#59636e", faint="#d8dee4", accent="#c2410c", accent2="#0969da",
-        ok="#1a7f37", chip="#ffffff",
+        ok="#1a7f37", chip="#ffffff", warn="#9a6700", bad="#cf222e",
     ),
 }
 
@@ -39,7 +39,7 @@ FACTS = [
     ("record", "4.0 gpa · dean's list ×6"),
     ("cert", "aws certified cloud practitioner"),
     ("last", "swe intern @ gcm grosvenor"),
-    ("now", "building forge + deltaledger-mcp"),
+    ("now", "building veto + forge"),
 ]
 TAGLINE = "building systems that survive failure, and agents that show their work."
 
@@ -54,6 +54,7 @@ TOOLBOX = [
 LINKS = [
     ("linkedin", "in/gritvik"),
     ("web", "ritvikreddy.dev"),
+    ("demo", "veto.ritvikreddy.dev"),
     ("mail", "ritvikreddygangula@gmail.com"),
 ]
 
@@ -255,44 +256,48 @@ def project_forge(t):
     return svg(W, H, "\n".join(b), t, css)
 
 
-def project_deltaledger(t):
+def project_veto(t):
     W, H = 410, 330
     css = f"""
-    .pkt {{ offset-path: path('M 58 142 L 352 142'); animation: travel 2.6s ease-in-out infinite; }}
-    @keyframes travel {{ from {{ offset-distance: 0%; }} to {{ offset-distance: 100%; }} }}
+    .pkt {{ offset-path: path('M 92 142 L 134 142'); animation: travel 3s ease-in-out infinite; }}
+    @keyframes travel {{ 0% {{ offset-distance: 0%; opacity: 0; }} 10% {{ opacity: 1; }} 30% {{ offset-distance: 100%; opacity: 1; }} 34%, 100% {{ offset-distance: 100%; opacity: 0; }} }}
+    .out {{ animation: lit 9s ease-in-out infinite backwards; }}
+    @keyframes lit {{ 0%, 3% {{ opacity: .35; }} 10%, 28% {{ opacity: 1; }} 33%, 100% {{ opacity: .35; }} }}
     """
     b = [frame(W, H, t)]
-    b.append(text(24, 40, "deltaledger-mcp", 20, "t sans", weight=700))
+    b.append(text(24, 40, "veto", 20, "t sans", weight=700))
     b.append(text(W - 24, 40, "python", 12, "a2", anchor="end"))
-    b.append(text(24, 62, "RAG over SEC filings, served over MCP", 12.5, "m"))
+    b.append(text(24, 62, "a firewall for AI agents' tool calls", 12.5, "m"))
 
     y = 142
-    b.append(f'<line x1="58" y1="{y}" x2="352" y2="{y}" stroke="{t["border"]}" stroke-width="1.5"/>')
-
-    def box(x, w, label, sub=None, hl=False, yy=y, h=34):
-        stroke = t["accent"] if hl else t["border"]
-        s = f'<rect x="{x}" y="{yy-h/2}" width="{w}" height="{h}" rx="7" fill="{t["bg"]}" stroke="{stroke}"/>'
-        s += f'<text x="{x+w/2}" y="{yy+4}" font-size="11" text-anchor="middle" class="t">{escape(label)}</text>'
-        if sub:
-            s += f'<text x="{x+w/2}" y="{yy+h/2+15}" font-size="10" text-anchor="middle" class="m">{escape(sub)}</text>'
-        return s
-
+    outs = [("allow", t["ok"], y - 34), ("approval", t["warn"], y), ("block", t["bad"], y + 34)]
+    for _, _, oy in outs:
+        b.append(f'<path d="M 250 {y} C 268 {y}, 268 {oy}, 288 {oy}" stroke="{t["border"]}" stroke-width="1.5"/>')
+    b.append(f'<line x1="92" y1="{y}" x2="134" y2="{y}" stroke="{t["border"]}" stroke-width="1.5"/>')
     b.append(f'<circle r="4" fill="{t["accent"]}" class="pkt"/>')
-    b.append(box(24, 66, "edgar", "10-K / 10-Q"))
-    b.append(box(108, 54, "rag", "retrieve"))
-    # agent trio
-    b.append(f'<rect x="180" y="{y-56}" width="104" height="112" rx="9" fill="{t["panel"]}" stroke="{t["accent"]}" stroke-dasharray="3 3"/>')
-    b.append(f'<text x="232" y="{y-63}" font-size="10" text-anchor="middle" class="a">langgraph</text>')
-    for i, a in enumerate(["aligner", "classifier", "verifier"]):
-        b.append(box(190, 84, a, yy=y - 32 + i * 32, h=24, hl=(a == "verifier")))
-    b.append(box(302, 84, "mcp", "+ rest api"))
 
-    stats = [("3", "langgraph agents"), ("CI", "golden eval gate"), ("λ", "lambda + sfn")]
+    b.append(f'<rect x="24" y="{y-17}" width="68" height="34" rx="7" fill="{t["bg"]}" stroke="{t["border"]}"/>')
+    b.append(f'<text x="58" y="{y+4}" font-size="11" text-anchor="middle" class="t">agent</text>')
+    b.append(f'<text x="58" y="{y+32}" font-size="10" text-anchor="middle" class="m">tool call</text>')
+
+    b.append(f'<rect x="134" y="{y-30}" width="116" height="60" rx="9" fill="{t["bg"]}" stroke="{t["accent"]}"/>')
+    b.append(f'<text x="192" y="{y-5}" font-size="13" font-weight="700" text-anchor="middle" class="a">veto</text>')
+    b.append(f'<text x="192" y="{y+13}" font-size="10" text-anchor="middle" class="m">cel rules · no llm</text>')
+
+    for i, (label, color, oy) in enumerate(outs):
+        b.append(
+            f'<g class="out" style="animation-delay:{i*3}s">'
+            f'<rect x="288" y="{oy-12}" width="98" height="24" rx="12" fill="{t["bg"]}" stroke="{color}"/>'
+            f'<circle cx="302" cy="{oy}" r="3.5" fill="{color}"/>'
+            f'<text x="344" y="{oy+4}" font-size="11" text-anchor="middle" fill="{color}">{label}</text></g>'
+        )
+
+    stats = [("14µs", "per check"), ("488/488", "test calls right"), ("1.5k/s", "at p99 4.4ms")]
     for i, (big, small) in enumerate(stats):
         x = 24 + i * 124
         b.append(text(x, 254, big, 20, "t sans", weight=700, delay=0.3 + i * 0.12))
         b.append(text(x, 274, small, 11, "m", delay=0.3 + i * 0.12))
-    b.append(text(24, 308, "every answer is checked before it ships", 11, "a"))
+    b.append(text(24, 308, "same call, same answer, every time", 11, "a"))
     return svg(W, H, "\n".join(b), t, css)
 
 
@@ -349,7 +354,7 @@ def main():
             "div-contact": divider(t, "04", "contact", "come say hi"),
             "experience": experience(t),
             "project-forge": project_forge(t),
-            "project-deltaledger": project_deltaledger(t),
+            "project-veto": project_veto(t),
             "toolbox": toolbox(t),
             "footer": footer(t),
         }
