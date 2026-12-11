@@ -36,20 +36,12 @@ NAME = "Ritvik Reddy Gangula"
 ROLE = "software engineer · distributed systems + agentic AI"
 FACTS = [
     ("school", "arizona state · computer science '27"),
-    ("record", "4.0 gpa · dean's list ×6"),
-    ("cert", "aws certified cloud practitioner"),
+    ("record", "4.0 gpa · dean's list ×6 · aws certified"),
     ("last", "swe intern @ gcm grosvenor"),
     ("now", "building veto + forge"),
+    ("stack", "go · python · c#/.net · aws · azure"),
 ]
 TAGLINE = "building systems that survive failure, and agents that show their work."
-
-TOOLBOX = [
-    ("languages", ["python", "go", "c#", "java", "typescript", "javascript", "sql"]),
-    ("backend", [".net", "grpc", "kafka", "express", "react", "socket.io", "tailwind"]),
-    ("cloud", ["aws", "azure", "docker", "terraform", "k3s", "datadog", "cypress"]),
-    ("data", ["postgresql", "mysql", "mongodb", "dynamodb", "firebase"]),
-    ("agentic ai", ["langgraph", "langchain", "crewai", "mcp", "rag", "llm evals"]),
-]
 
 LINKS = [
     ("linkedin", "in/gritvik"),
@@ -137,12 +129,12 @@ def chip(x, y, label, t, size=12, delay=None):
 
 # ------------------------------------------------------------------ cards ---
 def hero(t):
-    W, H = 840, 376
+    W, H = 840, 328
     b = [frame(W, H, t, "ritvik@github: ~")]
 
     # monogram
     px, gap = 13, 3
-    ox, oy = 40, 112
+    ox, oy = 40, 98
     for r, row in enumerate(MONOGRAM):
         for c, ch in enumerate(row):
             if ch == "1":
@@ -156,19 +148,19 @@ def hero(t):
 
     # identity
     x = 290
-    b.append(text(x, 82, "$", 14, "a") + text(x + 16, 82, "whoami", 14, "m"))
-    b.append(text(x, 116, NAME, 26, "t sans", weight=700, delay=0.2))
-    b.append(text(x, 141, ROLE, 13.5, "m", delay=0.3))
-    b.append(f'<line x1="{x}" y1="160" x2="{W-40}" y2="160" stroke="{t["border"]}" stroke-dasharray="3 4"/>')
+    b.append(text(x, 72, "$", 14, "a") + text(x + 16, 72, "whoami", 14, "m"))
+    b.append(text(x, 104, NAME, 26, "t sans", weight=700, delay=0.2))
+    b.append(text(x, 128, ROLE, 13.5, "m", delay=0.3))
+    b.append(f'<line x1="{x}" y1="144" x2="{W-40}" y2="144" stroke="{t["border"]}" stroke-dasharray="3 4"/>')
     for i, (k, v) in enumerate(FACTS):
-        y = 188 + i * 24
+        y = 168 + i * 22
         d = 0.45 + i * 0.12
         b.append(text(x, y, k, 13.5, "a2", delay=d))
         b.append(text(x + 80, y, v, 13.5, "t", delay=d))
 
     # tagline
-    ty = H - 34
-    b.append(f'<line x1="0" y1="{ty-30}" x2="{W}" y2="{ty-30}" stroke="{t["border"]}"/>')
+    ty = H - 26
+    b.append(f'<line x1="0" y1="{ty-28}" x2="{W}" y2="{ty-28}" stroke="{t["border"]}"/>')
     b.append(text(40, ty, "›", 15, "a", weight=700) + text(60, ty, TAGLINE, 14, "t", delay=1.1))
     cx = 60 + width_of(TAGLINE, 14) + 6
     b.append(f'<rect x="{cx:.1f}" y="{ty-13}" width="9" height="17" fill="{t["accent"]}" class="blink"/>')
@@ -190,12 +182,17 @@ def divider(t, num, label, note):
 
 
 def experience(t):
-    W, H = 840, 268
+    W, H = 840, 186
     b = [frame(W, H, t)]
-    b.append(text(32, 48, "GCM Grosvenor", 21, "t sans", weight=700))
-    b.append(text(32 + 13 * 12.2 + 14, 48, "software engineering intern", 13.5, "m"))
-    b.append(text(W - 32, 48, "● shipped", 12, "ok", anchor="end"))
-    b.append(text(32, 76, "an LLM-powered insights feature that reads client reports so analysts don't have to.", 13, "m"))
+    b.append(text(32, 44, "GCM Grosvenor", 21, "t sans", weight=700))
+    b.append(text(32 + 13 * 12.2 + 14, 44, "software engineering intern", 13.5, "m"))
+    chips = ["azure openai", "gpt-4o", "azure ai search"]
+    x = W - 32 - sum(width_of(c, 12) + 20 for c in chips) - 8 * (len(chips) - 1)
+    for i, c in enumerate(chips):
+        s_, w = chip(x, 26, c, t, delay=0.6 + i * 0.06)
+        b.append(s_)
+        x += w + 8
+    b.append(text(32, 72, "an LLM-powered insights feature that reads client reports so analysts don't have to.", 13, "m"))
 
     tiles = [
         ("560 hrs", "team effort saved / quarter"),
@@ -208,15 +205,10 @@ def experience(t):
         d = 0.2 + i * 0.15
         b.append(
             f'<g class="rise" style="animation-delay:{d}s">'
-            f'<rect x="{x:.1f}" y="98" width="{tw:.1f}" height="98" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>'
-            f'<text x="{x+20:.1f}" y="148" font-size="34" font-weight="700" class="a sans">{escape(big)}</text>'
-            f'<text x="{x+20:.1f}" y="176" font-size="12.5" class="m">{escape(small)}</text></g>'
+            f'<rect x="{x:.1f}" y="90" width="{tw:.1f}" height="70" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+            f'<text x="{x+18:.1f}" y="124" font-size="26" font-weight="700" class="a sans">{escape(big)}</text>'
+            f'<text x="{x+18:.1f}" y="146" font-size="12" class="m">{escape(small)}</text></g>'
         )
-    x = 32
-    for i, c in enumerate(["azure openai", "gpt-4o", "azure ai search", "rag", "c# / .net"]):
-        s, w = chip(x, 216, c, t, delay=0.7 + i * 0.06)
-        b.append(s)
-        x += w + 8
     return svg(W, H, "\n".join(b), t)
 
 
@@ -301,22 +293,6 @@ def project_veto(t):
     return svg(W, H, "\n".join(b), t, css)
 
 
-def toolbox(t):
-    W = 840
-    row_h = 40
-    H = 36 + row_h * len(TOOLBOX) + 12
-    b = [frame(W, H, t)]
-    for r, (label, items) in enumerate(TOOLBOX):
-        y = 30 + r * row_h
-        b.append(text(32, y + 16.5, label, 12.5, "a2"))
-        x = 150
-        for i, it in enumerate(items):
-            s, w = chip(x, y, it, t, delay=0.1 + r * 0.08 + i * 0.03)
-            b.append(s)
-            x += w + 8
-    return svg(W, H, "\n".join(b), t)
-
-
 def link_pill(t, key, val):
     size = 13
     w = int(width_of(f"{key}: {val}", size) + 40)
@@ -329,19 +305,6 @@ def link_pill(t, key, val):
     return svg(w, H, "\n".join(b), t)
 
 
-def footer(t):
-    W, H = 840, 64
-    line = "thanks for scrolling this far. if any of this sounds fun, say hi."
-    b = [
-        text(0, 36, "$", 14, "a"),
-        text(18, 36, "exit", 14, "m"),
-        text(70, 36, "# " + line, 13, "m"),
-    ]
-    cx = 70 + width_of("# " + line, 13) + 6
-    b.append(f'<rect x="{cx:.1f}" y="24" width="8" height="15" fill="{t["accent"]}" class="blink"/>')
-    return svg(W, H, "\n".join(b), t)
-
-
 # ------------------------------------------------------------------- main ---
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
@@ -350,13 +313,9 @@ def main():
             "hero": hero(t),
             "div-experience": divider(t, "01", "experience", "where i've shipped"),
             "div-building": divider(t, "02", "building", "what i'm working on right now"),
-            "div-toolbox": divider(t, "03", "toolbox", "what i reach for"),
-            "div-contact": divider(t, "04", "contact", "come say hi"),
             "experience": experience(t),
             "project-forge": project_forge(t),
             "project-veto": project_veto(t),
-            "toolbox": toolbox(t),
-            "footer": footer(t),
         }
         for key, val in LINKS:
             cards[f"link-{key}"] = link_pill(t, key, val)
