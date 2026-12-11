@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/hero-light.svg">
-  <img alt="Terminal-style card: Ritvik Reddy Gangula, software engineer working on distributed systems and agentic AI. Arizona State CS '27, 4.0 GPA, Dean's List x6, AWS Certified Cloud Practitioner, previously a SWE intern at GCM Grosvenor, now building Veto and Forge." src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/hero-dark.svg" width="100%">
+  <img alt="Terminal-style card: Ritvik Reddy Gangula, software engineer working on distributed systems and agentic AI. Arizona State CS '27, 4.0 GPA, Dean's List x6, AWS certified, stack Go, Python, C#/.NET, AWS and Azure, previously a SWE intern at GCM Grosvenor, now building Veto and Forge." src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/hero-dark.svg" width="100%">
 </picture>
 
 <a href="https://linkedin.com/in/gritvik"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-linkedin-light.svg"><img alt="linkedin: in/gritvik" src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-linkedin-dark.svg" width="auto"></picture></a>
@@ -44,41 +44,5 @@
 <a href="https://veto.ritvikreddy.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-demo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-demo-light.svg"><img alt="demo: veto.ritvikreddy.dev" src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-demo-dark.svg" width="auto"></picture></a>
 
 </div>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/div-toolbox-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/div-toolbox-light.svg">
-  <img alt="03 / toolbox" src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/div-toolbox-dark.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/toolbox-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/toolbox-light.svg">
-  <img alt="Languages: Python, Go, C#, Java, TypeScript, JavaScript, SQL. Backend: .NET, gRPC, Kafka, Express, React, Socket.IO, Tailwind. Cloud: AWS, Azure, Docker, Terraform, k3s, Datadog, Cypress. Data: PostgreSQL, MySQL, MongoDB, DynamoDB, Firebase. Agentic AI: LangGraph, LangChain, CrewAI, MCP, RAG, LLM evals." src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/toolbox-dark.svg" width="100%">
-</picture>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/div-contact-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/div-contact-light.svg">
-  <img alt="04 / contact" src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/div-contact-dark.svg" width="100%">
-</picture>
-
-<div align="center">
-
-<a href="https://linkedin.com/in/gritvik"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-linkedin-light.svg"><img alt="linkedin: in/gritvik" src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-linkedin-dark.svg" width="auto"></picture></a>
-<a href="https://ritvikreddy.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-web-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-web-light.svg"><img alt="web: ritvikreddy.dev" src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-web-dark.svg" width="auto"></picture></a>
-<a href="mailto:ritvikreddygangula@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-mail-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-mail-light.svg"><img alt="mail: ritvikreddygangula@gmail.com" src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/link-mail-dark.svg" width="auto"></picture></a>
-
-</div>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/footer-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/footer-light.svg">
-  <img alt="$ exit  # thanks for scrolling this far. if any of this sounds fun, say hi." src="https://raw.githubusercontent.com/ritvikreddygangula/ritvikreddygangula/main/assets/cards/footer-dark.svg" width="100%">
-</picture>
 
 <!-- Cards are generated by scripts/build_cards.py. Edit the content there and re-run it. -->
