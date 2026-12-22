@@ -60,7 +60,6 @@ CHAR_W = 0.6  # monospace glyph width as a fraction of font size
 # ---------------------------------------------------------------- content ---
 USER = "ritvikreddygangula"
 ROLE = "side projects, on repeat"
-ARTIST = "by ritvik reddy gangula"
 
 # The "tracks". Each plays for TRACK_SECONDS, then the next one starts.
 TRACKS = [
@@ -451,14 +450,13 @@ def now_card(t, state):
         g.append(f'<rect x="{lx}" y="72" width="{lw:.1f}" height="22" rx="11" fill="none" stroke="{t["border"]}"/>'
                  f'<text x="{lx + lw/2:.1f}" y="87" font-size="11" text-anchor="middle" class="a2">{escape(tr["lang"])}</text>')
         g.append(text(x1, 87, f"{i+1:02d}/{n:02d}", 11, "m", anchor="end"))
-        g.append(text(x0, 142, tr["desc"], 12, "m"))
+        g.append(text(x0, 126, tr["desc"], 12, "m"))
         colw = (x1 - x0) / 3
         for j, (big, small) in enumerate(tr["stats"]):
-            g.append(text(x0 + j * colw, 172, big, 17, "a sans", weight=700))
-            g.append(text(x0 + j * colw, 188, small, 10.5, "m"))
+            g.append(text(x0 + j * colw, 164, big, 17, "a sans", weight=700))
+            g.append(text(x0 + j * colw, 180, small, 10.5, "m"))
         g.append("</g>")
         b.append("".join(g))
-    b.append(text(x0, 118, ARTIST, 13, "m"))
 
     # progress bar and controls
     y = 206
