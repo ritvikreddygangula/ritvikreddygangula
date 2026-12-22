@@ -1,5 +1,5 @@
-# Redraws the profile card every six hours, so the duck's mood follows recent commits.
-name: duck
+# Redraws the profile card every six hours, so the samurai's mood follows recent commits.
+name: samurai
 on:
   schedule:
     - cron: "17 */6 * * *"
@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/build_cards.py
-      - .github/workflows/duck.yml
+      - .github/workflows/samurai.yml
 permissions:
   contents: write
 jobs:
@@ -26,5 +26,5 @@ jobs:
           if git diff --cached --quiet -- assets/cards; then echo "nothing new"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Redraw the duck" -- assets/cards
+          git commit -m "Redraw the samurai" -- assets/cards
           git push
