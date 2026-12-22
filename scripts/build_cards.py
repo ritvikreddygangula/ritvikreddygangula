@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the SVG cards used in the profile README.
 
-The profile is one "now building" card, styled like a music player:
+The profile is Mochi (scripts/mochi) above one "now building" card, styled like a music player:
 the projects are the tracks, and the player cycles through them.
 Every SVG is written twice, once per theme:
     assets/cards/<name>-dark.svg
@@ -35,21 +35,22 @@ CHAR_W = 0.6  # monospace glyph width as a fraction of font size
 
 # ---------------------------------------------------------------- content ---
 NAME = "Ritvik Reddy Gangula"
-ROLE = "software engineer · distributed systems + agentic AI"
+ROLE = "side projects, on repeat"
+ARTIST = "by ritvik reddy gangula"
 
 # The "tracks". Each plays for TRACK_SECONDS, then the next one starts.
 TRACKS = [
+    dict(
+        title="stencil",
+        lang="typescript",
+        desc="turns any website into a tool. cut once by your agent, then no AI.",
+        stats=[("250/250", "right answers"), ("~2s", "per run"), ("0", "tokens per run")],
+    ),
     dict(
         title="veto",
         lang="python",
         desc="a firewall for AI agents' tool calls. rules in CEL, no LLM in the loop.",
         stats=[("14µs", "per check"), ("488/488", "calls judged right"), ("1.5k/s", "at p99 4.4ms")],
-    ),
-    dict(
-        title="forge",
-        lang="go",
-        desc="a distributed job orchestrator. raft for leaders, kafka for memory.",
-        stats=[("15/15", "jobs recovered"), ("<500ms", "leader failover"), ("0", "bytes lost")],
     ),
 ]
 TRACK_SECONDS = 7
@@ -60,7 +61,7 @@ FOOTER = [
     ("stack", "go · python · c# / .net", "aws · azure · kafka · langgraph · mcp"),
 ]
 
-LINKS = ["linkedin", "portfolio", "email", "veto demo", "forge"]
+LINKS = ["linkedin", "portfolio", "email", "stencil", "veto demo"]
 
 # Pixel monogram, 6 x 7 per letter
 MONOGRAM = [
@@ -109,7 +110,7 @@ def width_of(s, size):
 
 # ------------------------------------------------------------------- card ---
 def now_card(t):
-    W, H = 840, 324
+    W, H = 830, 324
     n = len(TRACKS)
     cycle = TRACK_SECONDS * n
     share = 100 / n
@@ -126,7 +127,7 @@ def now_card(t):
     .fill {{ transform-box: fill-box; transform-origin: left; animation: fill {TRACK_SECONDS}s linear infinite; }}
     @keyframes fill {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
     .head {{ animation: head {TRACK_SECONDS}s linear infinite; }}
-    @keyframes head {{ from {{ transform: translateX(0); }} to {{ transform: translateX(572px); }} }}
+    @keyframes head {{ from {{ transform: translateX(0); }} to {{ transform: translateX({W - 32 - 236}px); }} }}
     .bar {{ transform-box: fill-box; transform-origin: bottom; animation: eq 1s ease-in-out infinite alternate; }}
     @keyframes eq {{ from {{ transform: scaleY(.25); }} to {{ transform: scaleY(1); }} }}
     .pulse {{ transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }}
@@ -178,12 +179,12 @@ def now_card(t):
     b.append(eq + "</g>")
 
     # tracks
-    x0, x1 = 236, 808
+    x0, x1 = 236, W - 32
     for i, tr in enumerate(TRACKS):
         cls = "track first" if i == 0 else "track"
         g = [f'<g class="{cls}" style="animation-delay:{i * TRACK_SECONDS}s">']
         g.append(text(x0, 92, tr["title"], 32, "t sans", weight=800))
-        lx = x0 + len(tr["title"]) * 19 + 14
+        lx = x0 + len(tr["title"]) * 17.5 + 14
         lw = width_of(tr["lang"], 11) + 16
         g.append(
             f'<rect x="{lx}" y="72" width="{lw:.1f}" height="22" rx="11" fill="none" stroke="{t["border"]}"/>'
@@ -201,7 +202,7 @@ def now_card(t):
         b.append("".join(g))
 
     # the artist line stays put while tracks change
-    b.append(text(x0, 120, NAME, 15, "t sans", weight=600))
+    b.append(text(x0, 120, ARTIST, 13, "m"))
 
     # progress bar
     y = 200

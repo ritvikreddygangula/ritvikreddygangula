@@ -1,0 +1,36 @@
+# Redraws Mochi from the contribution graph every six hours.
+# The card script is a re-themed copy of sohamd22/mochi-github, kept in scripts/mochi.
+name: mochi
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/mochi/**
+      - .github/workflows/mochi.yml
+permissions:
+  contents: write
+jobs:
+  mochi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: draw him
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/mochi/card.py --user "${{ github.repository_owner }}" \
+            --name "Ritvik Reddy Gangula" \
+            --role "software engineering intern at Clipboard Health (YC W17)" \
+            --fields "distributed systems · agentic AI · developer tools" \
+            --out assets/mochi
+      - name: save him if he changed
+        run: |
+          git add assets/mochi
+          if git diff --cached --quiet -- assets/mochi; then echo "he hasn't changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw Mochi" -- assets/mochi
+          git push
